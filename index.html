@@ -11,159 +11,127 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0d0f14;
-  --bg2: #161920;
-  --bg3: #1e2230;
-  --border: #2a2f3d;
-  --text: #e8eaf0;
-  --muted: #7a8099;
-  --accent: #4f8ef7;
-  --green: #34c98a;
-  --red: #f05e5e;
-  --yellow: #f5b945;
-  --purple: #9b7ef8;
-  --mono: 'DM Mono', monospace;
-  --sans: 'Noto Sans JP', sans-serif;
+  --bg:#0d0f14; --bg2:#161920; --bg3:#1e2230; --border:#2a2f3d;
+  --text:#e8eaf0; --muted:#7a8099;
+  --accent:#4f8ef7; --green:#34c98a; --red:#f05e5e;
+  --yellow:#f5b945; --purple:#9b7ef8;
+  --mono:'DM Mono',monospace; --sans:'Noto Sans JP',sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;}
 
-/* ── Header ── */
-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(13,15,20,0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 16px 12px;
-  display: flex; align-items: center; justify-content: space-between;
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,15,20,.93);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px 12px;
+  display:flex;align-items:center;justify-content:space-between;
 }
-.header-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
-.header-sub { font-size: 10px; color: var(--muted); margin-top: 1px; font-family: var(--mono); }
-.refresh-btn {
-  display: flex; align-items: center; gap: 6px;
-  background: var(--bg3); border: 1px solid var(--border);
-  color: var(--text); font-size: 12px; font-family: var(--sans);
-  padding: 7px 12px; border-radius: 8px; cursor: pointer;
-  transition: all .15s;
+.header-title{font-size:15px;font-weight:700;}
+.header-sub{font-size:10px;color:var(--muted);margin-top:1px;font-family:var(--mono);}
+.refresh-btn{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);font-size:12px;font-family:var(--sans);
+  padding:7px 12px;border-radius:8px;cursor:pointer;transition:all .15s;
 }
-.refresh-btn:active { transform: scale(0.96); background: var(--accent); border-color: var(--accent); color: #fff; }
-.refresh-btn.loading { opacity: 0.6; pointer-events: none; }
-.spin { display: inline-block; }
-.loading .spin { animation: spin .7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.refresh-btn:active{transform:scale(.96);background:var(--accent);border-color:var(--accent);color:#fff;}
+.refresh-btn.loading{opacity:.6;pointer-events:none;}
+.spin{display:inline-block;}
+.loading .spin{animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
 
-/* ── Tabs ── */
-.tabs {
-  display: flex; gap: 0; overflow-x: auto;
-  border-bottom: 1px solid var(--border);
-  padding: 0 16px; background: var(--bg);
-  scrollbar-width: none;
+.tabs{
+  display:flex;overflow-x:auto;
+  border-bottom:1px solid var(--border);
+  padding:0 16px;background:var(--bg);scrollbar-width:none;
 }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  font-size: 12px; font-family: var(--sans); font-weight: 500;
-  color: var(--muted); background: none; border: none;
-  padding: 10px 14px; cursor: pointer; white-space: nowrap;
-  border-bottom: 2px solid transparent; margin-bottom: -1px;
-  transition: color .15s;
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  font-size:12px;font-family:var(--sans);font-weight:500;
+  color:var(--muted);background:none;border:none;
+  padding:10px 14px;cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;
 }
-.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
 
-/* ── Layout ── */
-.main { padding: 14px 12px 100px; max-width: 900px; margin: 0 auto; }
+.main{padding:14px 12px 100px;max-width:900px;margin:0 auto;}
 
-/* ── Metric Cards ── */
-.metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-@media(min-width:600px){ .metrics { grid-template-columns: repeat(3, 1fr); } }
-@media(min-width:900px){ .metrics { grid-template-columns: repeat(6, 1fr); } }
-.metric {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 13px 14px;
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+@media(min-width:600px){.metrics{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:900px){.metrics{grid-template-columns:repeat(5,1fr);}}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px 14px;}
+.metric-label{font-size:10px;color:var(--muted);margin-bottom:5px;letter-spacing:.03em;}
+.metric-value{font-size:17px;font-weight:700;font-family:var(--mono);letter-spacing:-.5px;}
+.metric-sub{font-size:10px;color:var(--muted);margin-top:3px;font-family:var(--mono);}
+.pos{color:var(--green);} .neg{color:var(--red);} .acc{color:var(--accent);} .yel{color:var(--yellow);}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px 14px 16px;margin-bottom:12px;}
+.card-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;}
+
+.charts-row{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px;}
+@media(min-width:700px){.charts-row{grid-template-columns:1fr 1fr;}}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.ldot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap;}
+th{font-size:10px;font-weight:500;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);background:var(--bg2);}
+td{padding:8px 8px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;}
+tr:last-child td{border-bottom:none;}
+.tr{text-align:right;}
+tr:hover td{background:var(--bg3);}
+.name-cell{font-family:var(--sans);font-weight:500;font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;}
+.badge{display:inline-block;font-size:9px;font-family:var(--sans);padding:2px 6px;border-radius:4px;font-weight:500;}
+.badge-nisa{background:rgba(79,142,247,.2);color:var(--accent);}
+.badge-tax{background:rgba(245,185,69,.15);color:var(--yellow);}
+.badge-jp{background:rgba(52,201,138,.15);color:var(--green);}
+.badge-us{background:rgba(240,94,94,.15);color:var(--red);}
+.badge-bond{background:rgba(155,126,248,.15);color:var(--purple);}
+.badge-fund{background:rgba(79,142,247,.1);color:#8ab4f8;}
+
+.rate-bar{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:10px 12px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;
+  margin-bottom:12px;font-size:12px;color:var(--muted);
 }
-.metric-label { font-size: 10px; color: var(--muted); margin-bottom: 5px; letter-spacing: .03em; }
-.metric-value { font-size: 17px; font-weight: 700; font-family: var(--mono); letter-spacing: -0.5px; }
-.metric-sub { font-size: 10px; color: var(--muted); margin-top: 3px; font-family: var(--mono); }
-.pos { color: var(--green); } .neg { color: var(--red); }
-.acc { color: var(--accent); } .yel { color: var(--yellow); }
-
-/* ── Section Card ── */
-.card {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 14px; padding: 14px 14px 16px; margin-bottom: 12px;
-}
-.card-title { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
-
-/* ── Charts ── */
-.charts-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
-@media(min-width:700px){ .charts-row { grid-template-columns: 1fr 1fr; } }
-
-/* ── Legend ── */
-.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
-.ldot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-
-/* ── Table ── */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; border-collapse: collapse; font-size: 11px; white-space: nowrap; }
-th {
-  font-size: 10px; font-weight: 500; color: var(--muted);
-  text-align: left; padding: 7px 8px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg2); position: sticky; top: 0;
-}
-td { padding: 8px 8px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 11px; }
-tr:last-child td { border-bottom: none; }
-.tr { text-align: right; }
-tr:hover td { background: var(--bg3); }
-.name-cell { font-family: var(--sans); font-weight: 500; font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
-.badge {
-  display: inline-block; font-size: 9px; font-family: var(--sans);
-  padding: 2px 6px; border-radius: 4px; font-weight: 500;
-}
-.badge-nisa { background: rgba(79,142,247,.2); color: var(--accent); }
-.badge-tax  { background: rgba(245,185,69,.15); color: var(--yellow); }
-.badge-jp   { background: rgba(52,201,138,.15); color: var(--green); }
-.badge-us   { background: rgba(240,94,94,.15);  color: var(--red); }
-.badge-bond { background: rgba(155,126,248,.15);color: var(--purple); }
-.badge-fund { background: rgba(79,142,247,.1);  color: #8ab4f8; }
-
-/* ── Rate inputs ── */
-.rate-bar {
-  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-  padding: 10px 12px; background: var(--bg3);
-  border: 1px solid var(--border); border-radius: 10px;
-  margin-bottom: 12px; font-size: 12px; color: var(--muted);
-}
-.rate-bar label { display: flex; align-items: center; gap: 6px; }
-.rate-bar input {
-  width: 72px; background: var(--bg2); border: 1px solid var(--border);
-  color: var(--text); font-size: 12px; font-family: var(--mono);
-  padding: 5px 8px; border-radius: 6px; text-align: right;
+.rate-bar label{display:flex;align-items:center;gap:6px;}
+.rate-bar input{
+  width:72px;background:var(--bg2);border:1px solid var(--border);
+  color:var(--text);font-size:12px;font-family:var(--mono);
+  padding:5px 8px;border-radius:6px;text-align:right;
 }
 
-/* ── Status bar ── */
-.status-bar {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: rgba(13,15,20,0.95); backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  padding: 10px 16px; font-size: 10px; color: var(--muted);
-  font-family: var(--mono); display: flex; justify-content: space-between; align-items: center;
+.status-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(13,15,20,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  padding:10px 16px;font-size:10px;color:var(--muted);
+  font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;
 }
-.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 5px; }
-.status-dot.ok { background: var(--green); }
-.status-dot.err { background: var(--red); }
-.status-dot.loading { background: var(--yellow); animation: pulse .8s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);display:inline-block;margin-right:5px;}
+.status-dot.ok{background:var(--green);}
+.status-dot.err{background:var(--red);}
+.status-dot.loading{background:var(--yellow);animation:pulse .8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* ── Div Summary Grid ── */
-.div-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.div-item .di-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
-.div-item .di-val { font-size: 15px; font-weight: 700; font-family: var(--mono); }
+.div-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.div-item .di-label{font-size:10px;color:var(--muted);margin-bottom:4px;}
+.div-item .di-val{font-size:15px;font-weight:700;font-family:var(--mono);}
 
-.note-box {
-  font-size: 10px; color: var(--muted); line-height: 1.6;
-  padding: 8px 10px; background: rgba(255,255,255,.03);
-  border-radius: 8px; border-left: 2px solid var(--border); margin-top: 10px;
+.note-box{
+  font-size:10px;color:var(--muted);line-height:1.6;
+  padding:8px 10px;background:rgba(255,255,255,.03);
+  border-radius:8px;border-left:2px solid var(--border);margin-top:10px;
+}
+
+/* 推移グラフ用ローディング */
+.chart-loading{
+  display:flex;align-items:center;justify-content:center;
+  height:220px;color:var(--muted);font-size:12px;gap:8px;
 }
 </style>
 </head>
@@ -174,8 +142,8 @@ tr:hover td { background: var(--bg3); }
     <div class="header-title">📊 配当ポートフォリオ</div>
     <div class="header-sub" id="last-updated">最終更新: --</div>
   </div>
-  <button class="refresh-btn" id="refresh-btn" onclick="fetchAllPrices()">
-    <span class="spin">↻</span> 株価更新
+  <button class="refresh-btn" id="refresh-btn" onclick="refreshAll()">
+    <span class="spin">↻</span> 更新
   </button>
 </header>
 
@@ -196,6 +164,20 @@ tr:hover td { background: var(--bg3); }
 
   <div class="metrics" id="summary-cards"></div>
 
+  <!-- 評価額推移グラフ -->
+  <div class="card">
+    <div class="card-title">総評価額の推移</div>
+    <div class="legend">
+      <div class="legend-item"><span class="ldot" style="background:var(--accent)"></span>評価額</div>
+      <div class="legend-item"><span class="ldot" style="background:var(--muted)"></span>累積投資額</div>
+    </div>
+    <div id="history-wrap" style="position:relative;height:220px">
+      <div class="chart-loading" id="history-loading"><span class="spin" style="animation:spin .7s linear infinite">↻</span> 過去株価を取得中...</div>
+      <canvas id="historyChart" style="display:none"></canvas>
+    </div>
+    <div class="note-box">投資信託（ticker未取得）は取得単価×口数で近似しています。外国株はUSD/JPYレートを適用。</div>
+  </div>
+
   <div class="charts-row">
     <div class="card">
       <div class="card-title">ポートフォリオ構成（評価額）</div>
@@ -205,19 +187,17 @@ tr:hover td { background: var(--bg3); }
     <div class="card">
       <div class="card-title">配当サマリー</div>
       <div id="div-summary"></div>
-      <div class="note-box" id="ftax-box"></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">月別推定配当金</div>
     <div class="legend">
-      <div class="legend-item"><span class="ldot" style="background:#4f8ef7"></span>税引前</div>
-      <div class="legend-item"><span class="ldot" style="background:#34c98a"></span>手取り</div>
-      <div class="legend-item"><span class="ldot" style="background:#f5b945"></span>外税還付概算</div>
+      <div class="legend-item"><span class="ldot" style="background:var(--accent)"></span>税引前</div>
+      <div class="legend-item"><span class="ldot" style="background:var(--green)"></span>手取り</div>
     </div>
     <div style="position:relative;height:220px"><canvas id="barChart"></canvas></div>
-    <div class="note-box" style="margin-top:10px;">配当月・金額は各社直近実績ベースの推定値です。</div>
+    <div class="note-box">配当月・金額は各社直近実績ベースの推定値です。</div>
   </div>
 
   <div class="card">
@@ -244,193 +224,404 @@ tr:hover td { background: var(--bg3); }
 
 <div class="status-bar">
   <div><span class="status-dot" id="status-dot"></span><span id="status-text">準備完了</span></div>
-  <div id="price-source">株価: 手動</div>
+  <div id="price-source">株価: 未取得</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 // ============================================================
-// 保有銘柄データ
-// cat='bond' の price は額面100に対するパーセント
+// 約定履歴（CSVから集計）
 // ============================================================
+const TRADES = [
+  {date:'2025-07-23', key:'SBI金ファンド',    ticker:null,     shares:27646,  costJPY:50000},
+  {date:'2025-08-05', key:'SBI金ファンド',    ticker:null,     shares:11188,  costJPY:20000},
+  {date:'2025-09-03', key:'SBI金ファンド',    ticker:null,     shares:10619,  costJPY:20000},
+  {date:'2025-10-03', key:'SBI金ファンド',    ticker:null,     shares:9845,   costJPY:20000},
+  {date:'2025-10-08', key:'SBI金ファンド',    ticker:null,     shares:1296,   costJPY:2828},
+  {date:'2025-10-27', key:'三菱UFJFG',       ticker:'8306.T', shares:100,    costJPY:227750},
+  {date:'2025-11-05', key:'SBI金ファンド',    ticker:null,     shares:9126,   costJPY:20000},
+  {date:'2025-11-27', key:'JT',              ticker:'2914.T', shares:100,    costJPY:590600},
+  {date:'2025-12-02', key:'楽天全世界除米',   ticker:null,     shares:10993,  costJPY:20000},
+  {date:'2025-12-03', key:'SBI金ファンド',    ticker:null,     shares:8541,   costJPY:20000},
+  {date:'2025-12-15', key:'米国債ETF2621',   ticker:'2621.T', shares:350,    costJPY:380450},
+  {date:'2025-12-24', key:'三菱商事',         ticker:'8058.T', shares:50,     costJPY:175600},
+  {date:'2025-12-26', key:'三菱商事',         ticker:'8058.T', shares:25,     costJPY:88150},
+  {date:'2025-12-26', key:'インドNifty50',   ticker:'1678.T', shares:230,    costJPY:82156},
+  {date:'2025-12-30', key:'楽天全世界除米',   ticker:null,     shares:10615,  costJPY:20000},
+  {date:'2026-01-05', key:'三菱商事',         ticker:'8058.T', shares:25,     costJPY:91325},
+  {date:'2026-01-06', key:'SBI金ファンド',    ticker:null,     shares:8001,   costJPY:20000},
+  {date:'2026-01-16', key:'NTT',             ticker:'9432.T', shares:600,    costJPY:94800},
+  {date:'2026-01-30', key:'楽天全世界除米',   ticker:null,     shares:10095,  costJPY:20000},
+  {date:'2026-02-02', key:'王子HD',           ticker:'3861.T', shares:100,    costJPY:91490},
+  {date:'2026-02-03', key:'SBI金ファンド',    ticker:null,     shares:7694,   costJPY:20000},
+  {date:'2026-02-10', key:'伊藤忠',           ticker:'8001.T', shares:25,     costJPY:53500},
+  {date:'2026-02-13', key:'三菱HCキャピタル', ticker:'8593.T', shares:100,    costJPY:147890},
+  {date:'2026-02-26', key:'伊藤忠',           ticker:'8001.T', shares:75,     costJPY:166837},
+  {date:'2026-03-03', key:'SBI金ファンド',    ticker:null,     shares:6695,   costJPY:20000},
+  {date:'2026-03-03', key:'楽天全世界除米',   ticker:null,     shares:9670,   costJPY:20000},
+  {date:'2026-03-10', key:'武田薬品',         ticker:'4502.T', shares:14,     costJPY:80038},
+  {date:'2026-03-10', key:'MS&AD',           ticker:'8725.T', shares:20,     costJPY:81780},
+  {date:'2026-03-31', key:'楽天全世界除米',   ticker:null,     shares:10519,  costJPY:20000},
+  {date:'2026-04-02', key:'三菱HCキャピタル', ticker:'8593.T', shares:100,    costJPY:145850},
+  {date:'2026-04-03', key:'SBI金ファンド',    ticker:null,     shares:7483,   costJPY:20000},
+  {date:'2026-05-01', key:'楽天全世界除米',   ticker:null,     shares:9607,   costJPY:20000},
+  {date:'2026-05-08', key:'SBI金ファンド',    ticker:null,     shares:7492,   costJPY:20000},
+  {date:'2026-05-13', key:'MS&AD',           ticker:'8725.T', shares:20,     costJPY:86000},
+];
+
+// 外国株（外貨建て）+ 債券
 const STOCKS = [
-  // 国内株式
-  {name:'三菱UFJフィナンシャルG', short:'三菱UFJFG', code:'8306', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'8306.T',
-   shares:100, costJPY:227750, priceJPY:2995, divJPY:74, months:[3,9], ftaxRate:0},
-  {name:'日本たばこ産業', short:'JT', code:'2914', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'2914.T',
-   shares:100, costJPY:590600, priceJPY:4971, divJPY:194, months:[3,9], ftaxRate:0},
-  {name:'三菱商事', short:'三菱商事', code:'8058', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'8058.T',
-   shares:100, costJPY:355075, priceJPY:3682, divJPY:100, months:[3,9], ftaxRate:0},
-  {name:'NTT', short:'NTT', code:'9432', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'9432.T',
-   shares:600, costJPY:94800, priceJPY:159.8, divJPY:5, months:[3,9], ftaxRate:0},
-  {name:'王子ホールディングス', short:'王子HD', code:'3861', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'3861.T',
-   shares:100, costJPY:91490, priceJPY:793.2, divJPY:26, months:[3,9], ftaxRate:0},
-  {name:'伊藤忠商事', short:'伊藤忠', code:'8001', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'8001.T',
-   shares:100, costJPY:220337, priceJPY:2108.5, divJPY:110, months:[3,9], ftaxRate:0},
-  {name:'三菱HCキャピタル', short:'三菱HCキャピタル', code:'8593', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'8593.T',
-   shares:200, costJPY:293740, priceJPY:1315, divJPY:40, months:[3,9], ftaxRate:0},
-  {name:'武田薬品工業', short:'武田薬品', code:'4502', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'4502.T',
-   shares:14, costJPY:80038, priceJPY:5239, divJPY:200, months:[3,9], ftaxRate:0},
-  {name:'MS&ADインシュアランスG', short:'MS&AD', code:'8725', cat:'jp_stock', nisa:'成長', cur:'JPY', ticker:'8725.T',
-   shares:40, costJPY:167780, priceJPY:4135, divJPY:135, months:[3,9], ftaxRate:0},
-
-  // 外国株式
-  {name:'マクドナルド', short:'MCD', code:'MCD', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'MCD',
-   shares:3, costJPY:131104, priceUSD:282.27, divUSD:7.44, months:[3,6,9,12], ftaxRate:10},
-  {name:'プロクター&ギャンブル', short:'PG', code:'PG', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'PG',
-   shares:15, costJPY:347972, priceUSD:144.16, divUSD:4.03, months:[2,5,8,11], ftaxRate:10},
-  {name:'シェブロン', short:'CVX', code:'CVX', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'CVX',
-   shares:5, costJPY:151938, priceUSD:187.22, divUSD:6.52, months:[3,6,9,12], ftaxRate:10},
-  {name:'アッヴィ', short:'ABBV', code:'ABBV', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'ABBV',
-   shares:5, costJPY:171225, priceUSD:226.33, divUSD:6.56, months:[2,5,8,11], ftaxRate:10},
-  {name:'エクソンモービル', short:'XOM', code:'XOM', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'XOM',
-   shares:5, costJPY:82704, priceUSD:155.29, divUSD:3.96, months:[3,6,9,12], ftaxRate:10},
-  {name:'コカ・コーラ', short:'KO', code:'KO', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'KO',
-   shares:30, costJPY:313964, priceUSD:81.92, divUSD:2.04, months:[4,7,10,1], ftaxRate:10},
-  {name:'アルトリア', short:'MO', code:'MO', cat:'us_stock', nisa:'成長', cur:'USD', ticker:'MO',
-   shares:10, costJPY:90695, priceUSD:73.71, divUSD:4.24, months:[1,4,7,10], ftaxRate:10},
-
-  // 投資信託・ETF
+  {name:'三菱UFJフィナンシャルG', short:'三菱UFJFG',    code:'8306', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'8306.T',
+   shares:100,  costJPY:227750,  priceJPY:2995,  divJPY:74,  months:[3,9],   ftaxRate:0},
+  {name:'日本たばこ産業',          short:'JT',           code:'2914', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'2914.T',
+   shares:100,  costJPY:590600,  priceJPY:4971,  divJPY:194, months:[3,9],   ftaxRate:0},
+  {name:'三菱商事',                short:'三菱商事',      code:'8058', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'8058.T',
+   shares:100,  costJPY:355075,  priceJPY:3682,  divJPY:100, months:[3,9],   ftaxRate:0},
+  {name:'NTT',                    short:'NTT',           code:'9432', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'9432.T',
+   shares:600,  costJPY:94800,   priceJPY:159.8, divJPY:5,   months:[3,9],   ftaxRate:0},
+  {name:'王子ホールディングス',    short:'王子HD',        code:'3861', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'3861.T',
+   shares:100,  costJPY:91490,   priceJPY:793.2, divJPY:26,  months:[3,9],   ftaxRate:0},
+  {name:'伊藤忠商事',              short:'伊藤忠',        code:'8001', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'8001.T',
+   shares:100,  costJPY:220337,  priceJPY:2108.5,divJPY:110, months:[3,9],   ftaxRate:0},
+  {name:'三菱HCキャピタル',        short:'三菱HCキャピタル',code:'8593',cat:'jp_stock', nisa:'成長',  cur:'JPY', ticker:'8593.T',
+   shares:200,  costJPY:293740,  priceJPY:1315,  divJPY:40,  months:[3,9],   ftaxRate:0},
+  {name:'武田薬品工業',            short:'武田薬品',      code:'4502', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'4502.T',
+   shares:14,   costJPY:80038,   priceJPY:5239,  divJPY:200, months:[3,9],   ftaxRate:0},
+  {name:'MS&ADインシュアランスG',  short:'MS&AD',         code:'8725', cat:'jp_stock', nisa:'成長',   cur:'JPY', ticker:'8725.T',
+   shares:40,   costJPY:167780,  priceJPY:4135,  divJPY:135, months:[3,9],   ftaxRate:0},
+  {name:'マクドナルド',            short:'MCD',           code:'MCD',  cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'MCD',
+   shares:3,    costJPY:131104,  priceUSD:282.27,divUSD:7.44,months:[3,6,9,12],ftaxRate:10},
+  {name:'プロクター&ギャンブル',   short:'PG',            code:'PG',   cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'PG',
+   shares:15,   costJPY:347972,  priceUSD:144.16,divUSD:4.03,months:[2,5,8,11],ftaxRate:10},
+  {name:'シェブロン',              short:'CVX',           code:'CVX',  cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'CVX',
+   shares:5,    costJPY:151938,  priceUSD:187.22,divUSD:6.52,months:[3,6,9,12],ftaxRate:10},
+  {name:'アッヴィ',                short:'ABBV',          code:'ABBV', cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'ABBV',
+   shares:5,    costJPY:171225,  priceUSD:226.33,divUSD:6.56,months:[2,5,8,11],ftaxRate:10},
+  {name:'エクソンモービル',        short:'XOM',           code:'XOM',  cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'XOM',
+   shares:5,    costJPY:82704,   priceUSD:155.29,divUSD:3.96,months:[3,6,9,12],ftaxRate:10},
+  {name:'コカ・コーラ',            short:'KO',            code:'KO',   cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'KO',
+   shares:30,   costJPY:313964,  priceUSD:81.92, divUSD:2.04,months:[4,7,10,1],ftaxRate:10},
+  {name:'アルトリア',              short:'MO',            code:'MO',   cat:'us_stock', nisa:'成長',   cur:'USD', ticker:'MO',
+   shares:10,   costJPY:90695,   priceUSD:73.71, divUSD:4.24,months:[1,4,7,10],ftaxRate:10},
   {name:'SBI・iシェアーズ・ゴールドファンド', short:'SBI金ファンド', code:'--', cat:'fund', nisa:'成長', cur:'JPY', ticker:null,
-   shares:115626, costJPY:252828, priceJPY:2.62, divJPY:0, months:[], ftaxRate:0},
-  {name:'楽天・全世界株式（除く米国）', short:'楽天全世界(除米)', code:'--', cat:'fund', nisa:'つみたて', cur:'JPY', ticker:null,
-   shares:61499, costJPY:120000, priceJPY:2.18, divJPY:0, months:[], ftaxRate:0},
+   shares:115626,costJPY:252828, priceJPY:2.62,  divJPY:0,   months:[],      ftaxRate:0},
+  {name:'楽天・全世界株式（除く米国）', short:'楽天全世界(除米)', code:'--', cat:'fund', nisa:'つみたて',cur:'JPY',ticker:null,
+   shares:61499, costJPY:120000, priceJPY:2.18,  divJPY:0,   months:[],      ftaxRate:0},
   {name:'iシェアーズ米国債20年超ETF(H)', short:'米国債ETF(2621)', code:'2621', cat:'fund', nisa:'成長', cur:'JPY', ticker:'2621.T',
-   shares:350, costJPY:380450, priceJPY:1045, divJPY:28, months:[1,4,7,10], ftaxRate:10},
+   shares:350,  costJPY:380450,  priceJPY:1045,  divJPY:28,  months:[1,4,7,10],ftaxRate:10},
   {name:'NEXTFUNDSインド株式Nifty50', short:'インドNifty50', code:'1678', cat:'fund', nisa:'成長', cur:'JPY', ticker:'1678.T',
-   shares:230, costJPY:82156, priceJPY:335, divJPY:0, months:[], ftaxRate:0},
-  {name:'Samsung KODEX200 ETF', short:'KODEX200', code:'069500', cat:'fund', nisa:'成長', cur:'JPY', ticker:null,
-   shares:10, costJPY:50503, priceJPY:4850, divJPY:0, months:[], ftaxRate:0},
-
-  // 債券（price は額面100に対する%）
-  {name:'米国国債 4.125% 2027/2/15', short:'米国債2027', code:'--', cat:'bond', nisa:'特定', cur:'USD', ticker:null,
-   shares:200, costJPY:33597, priceUSD:100.2, divUSD:4.125, months:[2,8], ftaxRate:10},
-  {name:'イタリア国債 3.500% 2030/3/1', short:'伊国債2030', code:'--', cat:'bond', nisa:'特定', cur:'EUR', ticker:null,
-   shares:1000, costJPY:175191, priceEUR:103.5, divEUR:3.5, months:[3,9], ftaxRate:0},
+   shares:230,  costJPY:82156,   priceJPY:335,   divJPY:0,   months:[],      ftaxRate:0},
+  {name:'Samsung KODEX200 ETF',  short:'KODEX200',      code:'069500',cat:'fund', nisa:'成長',   cur:'JPY', ticker:null,
+   shares:10,   costJPY:50503,   priceJPY:4850,  divJPY:0,   months:[],      ftaxRate:0},
+  {name:'米国国債 4.125% 2027/2/15', short:'米国債2027',  code:'--',   cat:'bond', nisa:'特定',   cur:'USD', ticker:null,
+   shares:200,  costJPY:33597,   priceUSD:100.2, divUSD:4.125,months:[2,8],  ftaxRate:10},
+  {name:'イタリア国債 3.500% 2030/3/1', short:'伊国債2030', code:'--', cat:'bond', nisa:'特定',   cur:'EUR', ticker:null,
+   shares:1000, costJPY:175191,  priceEUR:103.5, divEUR:3.5, months:[3,9],   ftaxRate:0},
 ];
 
 // ============================================================
-// 株価取得（Yahoo Finance v8 via allorigins proxy）
+// ヘルパー
 // ============================================================
 const PROXY = 'https://api.allorigins.win/get?url=';
+function getUSD(){ return parseFloat(document.getElementById('usd-rate').value)||159; }
+function getEUR(){ return parseFloat(document.getElementById('eur-rate').value)||176; }
+function fmtN(n,d=0){ return parseFloat(n).toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function fmtY(n){ return '¥'+Math.round(n).toLocaleString('ja-JP'); }
 
-async function fetchPrice(ticker) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1d`;
-  const res = await fetch(PROXY + encodeURIComponent(url));
-  const data = await res.json();
-  const parsed = JSON.parse(data.contents);
-  const price = parsed?.chart?.result?.[0]?.meta?.regularMarketPrice;
-  return price ?? null;
+function evalAmt(s){
+  const u=getUSD(),e=getEUR();
+  if(s.cat==='bond'){
+    if(s.cur==='USD') return s.shares*(s.priceUSD/100)*u;
+    if(s.cur==='EUR') return s.shares*(s.priceEUR/100)*e;
+  }
+  if(s.cur==='USD') return s.shares*(s.priceUSD||0)*u;
+  if(s.cur==='EUR') return s.shares*(s.priceEUR||0)*e;
+  return s.shares*(s.priceJPY||0);
+}
+function annualDiv(s){
+  const u=getUSD(),e=getEUR();
+  if(s.cat==='bond'){
+    if(s.cur==='USD') return s.shares*(s.divUSD/100)*u;
+    if(s.cur==='EUR') return s.shares*(s.divEUR/100)*e;
+  }
+  if(s.cur==='USD') return s.shares*(s.divUSD||0)*u;
+  if(s.cur==='EUR') return s.shares*(s.divEUR||0)*e;
+  return s.shares*(s.divJPY||0);
+}
+function priceDisp(s){
+  if(s.cat==='bond'){
+    if(s.cur==='USD') return (s.priceUSD||0).toFixed(2)+'%';
+    if(s.cur==='EUR') return (s.priceEUR||0).toFixed(2)+'%';
+  }
+  if(s.cur==='USD') return '$'+(s.priceUSD||0).toFixed(2);
+  if(s.cur==='EUR') return '€'+(s.priceEUR||0).toFixed(2);
+  return '¥'+fmtN(s.priceJPY||0,1);
+}
+function setStatus(type,msg){
+  document.getElementById('status-dot').className='status-dot '+type;
+  document.getElementById('status-text').textContent=msg;
 }
 
-async function fetchAllPrices() {
-  const btn = document.getElementById('refresh-btn');
-  btn.classList.add('loading');
-  setStatus('loading', '株価取得中...');
+// ============================================================
+// 株価取得（現在値）
+// ============================================================
+async function fetchPrice(ticker){
+  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1d`;
+  const res=await fetch(PROXY+encodeURIComponent(url));
+  const data=await res.json();
+  const parsed=JSON.parse(data.contents);
+  return parsed?.chart?.result?.[0]?.meta?.regularMarketPrice??null;
+}
 
-  const tickers = STOCKS.filter(s => s.ticker).map(s => ({ s, ticker: s.ticker }));
-  let updated = 0, failed = 0;
-
-  for (const { s, ticker } of tickers) {
-    try {
-      const price = await fetchPrice(ticker);
-      if (price !== null) {
-        if (s.cur === 'JPY') s.priceJPY = price;
-        else if (s.cur === 'USD') s.priceUSD = price;
+async function fetchCurrentPrices(){
+  const targets=STOCKS.filter(s=>s.ticker);
+  let updated=0,failed=0;
+  for(const s of targets){
+    try{
+      const p=await fetchPrice(s.ticker);
+      if(p!==null){
+        if(s.cur==='JPY') s.priceJPY=p;
+        else if(s.cur==='USD') s.priceUSD=p;
         updated++;
-      } else { failed++; }
-    } catch { failed++; }
-    await new Promise(r => setTimeout(r, 120)); // rate limit
+      } else failed++;
+    }catch{ failed++; }
+    await new Promise(r=>setTimeout(r,120));
   }
-
-  btn.classList.remove('loading');
-  const now = new Date().toLocaleString('ja-JP', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  document.getElementById('last-updated').textContent = `最終更新: ${now}`;
-  document.getElementById('price-source').textContent = `株価: Yahoo Finance (${updated}件更新)`;
-  setStatus(failed > 0 ? 'err' : 'ok', failed > 0 ? `${updated}件更新・${failed}件失敗` : `${updated}件更新完了`);
-  render();
-}
-
-function setStatus(type, msg) {
-  const dot = document.getElementById('status-dot');
-  dot.className = 'status-dot ' + type;
-  document.getElementById('status-text').textContent = msg;
+  return {updated,failed};
 }
 
 // ============================================================
-// 計算ヘルパー
+// 過去株価取得（月足・推移グラフ用）
 // ============================================================
-function getUSD() { return parseFloat(document.getElementById('usd-rate').value) || 159; }
-function getEUR() { return parseFloat(document.getElementById('eur-rate').value) || 176; }
-
-function evalAmt(s) {
-  const u = getUSD(), e = getEUR();
-  if (s.cat === 'bond') {
-    if (s.cur === 'USD') return s.shares * (s.priceUSD / 100) * u;
-    if (s.cur === 'EUR') return s.shares * (s.priceEUR / 100) * e;
+// 月ラベル: 2025-07 〜 現在
+function getMonthLabels(){
+  const labels=[];
+  let d=new Date(2025,6,1); // 2025-07
+  const now=new Date();
+  while(d<=now){
+    labels.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
+    d.setMonth(d.getMonth()+1);
   }
-  if (s.cur === 'USD') return s.shares * (s.priceUSD || 0) * u;
-  if (s.cur === 'EUR') return s.shares * (s.priceEUR || 0) * e;
-  return s.shares * (s.priceJPY || 0);
+  return labels;
 }
 
-function annualDiv(s) {
-  const u = getUSD(), e = getEUR();
-  if (s.cat === 'bond') {
-    if (s.cur === 'USD') return s.shares * (s.divUSD / 100) * u;
-    if (s.cur === 'EUR') return s.shares * (s.divEUR / 100) * e;
-  }
-  if (s.cur === 'USD') return s.shares * (s.divUSD || 0) * u;
-  if (s.cur === 'EUR') return s.shares * (s.divEUR || 0) * e;
-  return s.shares * (s.divJPY || 0);
+async function fetchMonthlyPrices(ticker){
+  // 月足 2025-07-01〜現在
+  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1mo&period1=${Math.floor(new Date('2025-07-01').getTime()/1000)}&period2=${Math.floor(Date.now()/1000)}`;
+  const res=await fetch(PROXY+encodeURIComponent(url));
+  const data=await res.json();
+  const parsed=JSON.parse(data.contents);
+  const result=parsed?.chart?.result?.[0];
+  if(!result) return null;
+  const ts=result.timestamp;
+  const closes=result.indicators?.quote?.[0]?.close;
+  if(!ts||!closes) return null;
+  // timestamp→YYYY-MM: 月末値として格納
+  const map={};
+  ts.forEach((t,i)=>{
+    if(closes[i]!=null){
+      const ym=new Date(t*1000).toISOString().slice(0,7);
+      map[ym]=closes[i];
+    }
+  });
+  return map;
 }
 
-function priceDisp(s) {
-  if (s.cat === 'bond') {
-    if (s.cur === 'USD') return (s.priceUSD||0).toFixed(2) + '%';
-    if (s.cur === 'EUR') return (s.priceEUR||0).toFixed(2) + '%';
-  }
-  if (s.cur === 'USD') return '$' + (s.priceUSD||0).toFixed(2);
-  if (s.cur === 'EUR') return '€' + (s.priceEUR||0).toFixed(2);
-  return '¥' + fmtN(s.priceJPY||0, 1);
+// 月次スナップショット: その月末時点の各銘柄の累積保有株数
+function buildHoldingsSnapshot(labels){
+  // key→{shares累積, costJPY累積, avgPrice（投信用）}
+  const snap={}; // ym -> {key->{shares,avgPrice}}
+  const running={}; // key->{shares,totalCost}
+
+  labels.forEach(ym=>{
+    // その月の約定を反映
+    TRADES.forEach(t=>{
+      const tym=t.date.slice(0,7);
+      if(tym===ym){
+        if(!running[t.key]) running[t.key]={shares:0,totalCost:0};
+        running[t.key].shares+=t.shares;
+        running[t.key].totalCost+=t.costJPY;
+      }
+    });
+    // スナップ保存（deep copy）
+    snap[ym]={};
+    Object.keys(running).forEach(k=>{
+      snap[ym][k]={
+        shares:running[k].shares,
+        avgPrice:running[k].shares>0?running[k].totalCost/running[k].shares:0
+      };
+    });
+  });
+  return snap;
 }
 
-function fmtN(n, d=0) { return parseFloat(n).toLocaleString('ja-JP', {minimumFractionDigits:d, maximumFractionDigits:d}); }
-function fmtY(n) { return '¥' + Math.round(n).toLocaleString('ja-JP'); }
+let historyChart=null;
+
+async function buildHistoryChart(){
+  const labels=getMonthLabels();
+  const snap=buildHoldingsSnapshot(labels);
+
+  // tickerを持つ銘柄の月足取得
+  const tickerSet=new Set();
+  TRADES.forEach(t=>{ if(t.ticker) tickerSet.add(t.ticker); });
+  // 外国株・ETFのtickerも追加
+  STOCKS.forEach(s=>{ if(s.ticker&&s.cat!=='fund'||s.ticker) tickerSet.add(s.ticker); });
+  STOCKS.filter(s=>s.ticker).forEach(s=>tickerSet.add(s.ticker));
+
+  // ticker→stockのマッピング（現在の通貨取得用）
+  const tickerCur={};
+  STOCKS.forEach(s=>{ if(s.ticker) tickerCur[s.ticker]=s.cur||'JPY'; });
+
+  const monthlyPrices={}; // ticker->{ ym->price }
+  for(const ticker of tickerSet){
+    try{
+      const prices=await fetchMonthlyPrices(ticker);
+      if(prices) monthlyPrices[ticker]=prices;
+    }catch{}
+    await new Promise(r=>setTimeout(r,150));
+  }
+
+  // TRADEキー→ticker マッピング
+  const keyTicker={};
+  TRADES.forEach(t=>{ if(t.ticker) keyTicker[t.key]=t.ticker; });
+
+  // 各月の評価額を計算
+  const usdRate=getUSD();
+  const evalByMonth=labels.map(ym=>{
+    const holdings=snap[ym];
+    let total=0;
+    Object.keys(holdings).forEach(key=>{
+      const h=holdings[key];
+      if(h.shares===0) return;
+      const ticker=keyTicker[key];
+      if(ticker&&monthlyPrices[ticker]){
+        // その月またはそれ以前で最新の価格を探す
+        const priceMap=monthlyPrices[ticker];
+        let price=null;
+        const sortedYms=Object.keys(priceMap).sort();
+        for(const pym of sortedYms){
+          if(pym<=ym) price=priceMap[pym];
+        }
+        if(price!==null){
+          const cur=tickerCur[ticker]||'JPY';
+          total+=h.shares*price*(cur==='USD'?usdRate:1);
+          return;
+        }
+      }
+      // tickerなし（投信等）: 取得平均単価で近似
+      total+=h.shares*h.avgPrice;
+    });
+    // STOCKS中のticker保有分でTRADESに含まれないもの（外国株）を月次で加算
+    // 外国株は購入月以降、月足価格で評価
+    STOCKS.filter(s=>s.ticker&&s.cat==='us_stock').forEach(s=>{
+      // 最初の購入月を判定（TRADESに無いのでcostJPYから推算 → 外国株はcsvに記録なし、購入日は別CSV）
+      // ここでは現在保有分×月次価格で追加（重複しないようTRADESキーで管理済みのものは除外）
+      // ※ 外国株はTRADESに含まれていないので別途計上
+      const ticker=s.ticker;
+      if(monthlyPrices[ticker]){
+        const priceMap=monthlyPrices[ticker];
+        let price=null;
+        const sortedYms=Object.keys(priceMap).sort();
+        // 外国株の取得月を近似（costJPY/shares/usdRateから推算した取得単価の時期）
+        // yakujo CSVでの外国株購入は2025-07〜2026-05なので全期間計上（シンプルにする）
+        for(const pym of sortedYms){
+          if(pym<=ym) price=priceMap[pym];
+        }
+        if(price!==null){
+          total+=s.shares*price*(s.cur==='USD'?usdRate:1);
+        }
+      } else {
+        // 取得できなければ現在価格で近似
+        total+=s.shares*(s.priceUSD||0)*usdRate;
+      }
+    });
+    // 債券（固定）
+    STOCKS.filter(s=>s.cat==='bond').forEach(s=>{
+      const u=usdRate,e=getEUR();
+      if(s.cur==='USD') total+=s.shares*(s.priceUSD/100)*u;
+      else if(s.cur==='EUR') total+=s.shares*(s.priceEUR/100)*e;
+    });
+    return Math.round(total);
+  });
+
+  // 累積投資額
+  const cumCost=labels.map(ym=>{
+    let c=0;
+    TRADES.forEach(t=>{ if(t.date.slice(0,7)<=ym) c+=t.costJPY; });
+    // 外国株・債券のコストも加算
+    STOCKS.filter(s=>s.cat==='us_stock'||s.cat==='bond').forEach(s=>c+=s.costJPY);
+    return c;
+  });
+
+  // グラフ描画
+  document.getElementById('history-loading').style.display='none';
+  const canvas=document.getElementById('historyChart');
+  canvas.style.display='block';
+
+  if(historyChart) historyChart.destroy();
+  historyChart=new Chart(canvas.getContext('2d'),{
+    type:'line',
+    data:{
+      labels:labels.map(ym=>ym.replace('-','年')+'月'),
+      datasets:[
+        {
+          label:'評価額',
+          data:evalByMonth,
+          borderColor:'var(--accent)',
+          backgroundColor:'rgba(79,142,247,.12)',
+          borderWidth:2, fill:true, tension:0.3,
+          pointBackgroundColor:'var(--accent)', pointRadius:3
+        },
+        {
+          label:'累積投資額',
+          data:cumCost,
+          borderColor:'var(--muted)',
+          backgroundColor:'rgba(122,128,153,.06)',
+          borderWidth:1.5, fill:true, tension:0.3,
+          borderDash:[4,3], pointRadius:2
+        }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>` ${fmtY(c.raw)}`}}
+      },
+      scales:{
+        x:{ticks:{font:{size:10},color:'var(--muted)'},grid:{color:'rgba(255,255,255,.04)'}},
+        y:{ticks:{callback:v=>'¥'+fmtN(v/10000)+'万',font:{size:10},color:'var(--muted)'},grid:{color:'rgba(255,255,255,.04)'}}
+      }
+    }
+  });
+}
 
 // ============================================================
-// タブ・フィルタ
+// タブ
 // ============================================================
-let currentTab = 'all';
-function switchTab(tab, el) {
-  currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+let currentTab='all';
+function switchTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
   renderPie(); renderTable();
 }
-function filtered() {
-  return currentTab === 'all' ? STOCKS : STOCKS.filter(s => s.cat === currentTab);
-}
+function filtered(){ return currentTab==='all'?STOCKS:STOCKS.filter(s=>s.cat===currentTab); }
 
 // ============================================================
 // レンダリング
 // ============================================================
-const COLORS = ['#4f8ef7','#34c98a','#f5b945','#f05e5e','#9b7ef8','#f07a5e','#5ec9b4','#8888a8','#c97a34','#c95e8e','#88a834','#6699dd','#dd9933','#99cc66','#cc6699'];
+const COLORS=['#4f8ef7','#34c98a','#f5b945','#f05e5e','#9b7ef8','#f07a5e','#5ec9b4','#8888a8','#c97a34','#c95e8e','#88a834','#6699dd','#dd9933','#99cc66','#cc6699'];
+let pieChart,barChart;
 
-let pieChart, barChart;
-
-function renderSummary() {
-  let tc=0, te=0, td=0, tf=0;
-  STOCKS.forEach(s => {
-    tc += s.costJPY; te += evalAmt(s);
-    const d = annualDiv(s); td += d; tf += d * (s.ftaxRate/100);
-  });
-  const pnl = te-tc, pct = tc>0?(pnl/tc)*100:0;
-  const yld = te>0?(td/te)*100:0;
-  const refund = tf*0.6, net = td-tf+refund;
-  const pc = pnl>=0?'pos':'neg';
-
-  document.getElementById('summary-cards').innerHTML = `
+function renderSummary(){
+  let tc=0,te=0,td=0,tf=0;
+  STOCKS.forEach(s=>{ tc+=s.costJPY; te+=evalAmt(s); const d=annualDiv(s); td+=d; tf+=d*(s.ftaxRate/100); });
+  const pnl=te-tc,pct=tc>0?(pnl/tc)*100:0;
+  const yld=te>0?(td/te)*100:0;
+  const net=td-tf; // 外税のみ差引（NISA=国内税なし）
+  const pc=pnl>=0?'pos':'neg';
+  document.getElementById('summary-cards').innerHTML=`
     <div class="metric"><div class="metric-label">保有銘柄数</div><div class="metric-value acc">${STOCKS.length}<small style="font-size:12px"> 銘柄</small></div></div>
     <div class="metric"><div class="metric-label">取得総額</div><div class="metric-value">${fmtY(tc)}</div></div>
     <div class="metric"><div class="metric-label">現在評価額</div><div class="metric-value acc">${fmtY(te)}</div></div>
@@ -439,12 +630,10 @@ function renderSummary() {
       <div class="metric-sub ${pc}">${pct>=0?'+':''}${pct.toFixed(1)}%</div>
     </div>
     <div class="metric"><div class="metric-label">年間配当（税前）</div><div class="metric-value">${fmtY(td)}</div><div class="metric-sub">${yld.toFixed(2)}% 利回り</div></div>
-    <div class="metric"><div class="metric-label">手取り概算</div><div class="metric-value pos">${fmtY(net)}</div><div class="metric-sub yel">還付 +${fmtY(refund)}</div></div>
   `;
-
-  const nisaD = STOCKS.filter(s=>s.nisa!=='特定').reduce((a,s)=>a+annualDiv(s),0);
-  const taxD  = STOCKS.filter(s=>s.nisa==='特定').reduce((a,s)=>a+annualDiv(s),0);
-  document.getElementById('div-summary').innerHTML = `
+  const nisaD=STOCKS.filter(s=>s.nisa!=='特定').reduce((a,s)=>a+annualDiv(s),0);
+  const taxD=STOCKS.filter(s=>s.nisa==='特定').reduce((a,s)=>a+annualDiv(s),0);
+  document.getElementById('div-summary').innerHTML=`
     <div class="div-grid">
       <div class="div-item"><div class="di-label">年間配当（税前）</div><div class="di-val">${fmtY(td)}</div></div>
       <div class="div-item"><div class="di-label">手取り概算</div><div class="di-val pos">${fmtY(net)}</div></div>
@@ -452,69 +641,66 @@ function renderSummary() {
       <div class="div-item"><div class="di-label">特定口座（税引後）</div><div class="di-val">${fmtY(taxD*(1-0.20315))}</div></div>
     </div>
   `;
-  document.getElementById('ftax-box').innerHTML =
-    `外国源泉税: ${fmtY(tf)}　→　還付概算（×60%）: <span style="color:var(--yellow);font-weight:700">${fmtY(refund)}</span><br>確定申告で外国税額控除として申請できます（目安60%）。`;
 }
 
-function renderPie() {
-  const stocks = filtered();
-  const data = stocks.map(s => evalAmt(s));
-  const total = data.reduce((a,b)=>a+b,0);
-  document.getElementById('pie-legend').innerHTML = stocks.map((s,i)=>{
-    const pct = total>0?((evalAmt(s)/total)*100).toFixed(1):0;
+function renderPie(){
+  const stocks=filtered();
+  const data=stocks.map(s=>evalAmt(s));
+  const total=data.reduce((a,b)=>a+b,0);
+  document.getElementById('pie-legend').innerHTML=stocks.map((s,i)=>{
+    const pct=total>0?((evalAmt(s)/total)*100).toFixed(1):0;
     return `<div class="legend-item"><span class="ldot" style="background:${COLORS[i%COLORS.length]}"></span>${s.short} ${pct}%</div>`;
   }).join('');
-  if (pieChart) pieChart.destroy();
-  pieChart = new Chart(document.getElementById('pieChart').getContext('2d'), {
-    type: 'doughnut',
-    data: { labels: stocks.map(s=>s.short), datasets: [{ data, backgroundColor: COLORS.slice(0,stocks.length), borderWidth: 1, borderColor: '#1e2230' }] },
-    options: { responsive:true, maintainAspectRatio:false,
-      plugins: { legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmtY(c.raw)} (${total>0?((c.raw/total)*100).toFixed(1):0}%)`}} } }
+  if(pieChart) pieChart.destroy();
+  pieChart=new Chart(document.getElementById('pieChart').getContext('2d'),{
+    type:'doughnut',
+    data:{labels:stocks.map(s=>s.short),datasets:[{data,backgroundColor:COLORS.slice(0,stocks.length),borderWidth:1,borderColor:'#1e2230'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${fmtY(c.raw)} (${total>0?((c.raw/total)*100).toFixed(1):0}%)`}}}}
   });
 }
 
-function renderBar() {
-  const ML = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-  const pre=new Array(12).fill(0), hand=new Array(12).fill(0), ref=new Array(12).fill(0);
-  STOCKS.forEach(s => {
-    if (!s.months?.length) return;
-    const dv=annualDiv(s), perM=dv/s.months.length;
-    const ftM=perM*(s.ftaxRate/100), refM=ftM*0.6;
+function renderBar(){
+  const ML=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  const pre=new Array(12).fill(0),hand=new Array(12).fill(0);
+  STOCKS.forEach(s=>{
+    if(!s.months?.length) return;
+    const dv=annualDiv(s),perM=dv/s.months.length;
+    const ftM=perM*(s.ftaxRate/100);
     const jpT=s.nisa==='特定'?perM*0.20315:0;
-    s.months.forEach(m => { pre[m-1]+=perM; hand[m-1]+=perM-ftM-jpT+refM; ref[m-1]+=refM; });
+    s.months.forEach(m=>{ pre[m-1]+=perM; hand[m-1]+=perM-ftM-jpT; });
   });
-  if (barChart) barChart.destroy();
-  barChart = new Chart(document.getElementById('barChart').getContext('2d'), {
-    type: 'bar',
-    data: { labels: ML, datasets: [
-      { label:'税引前', data:pre.map(v=>Math.round(v)), backgroundColor:'rgba(79,142,247,.7)', borderRadius:3 },
-      { label:'手取り', data:hand.map(v=>Math.round(v)), backgroundColor:'rgba(52,201,138,.7)', borderRadius:3 },
-      { label:'還付概算', data:ref.map(v=>Math.round(v)), backgroundColor:'rgba(245,185,69,.7)', borderRadius:3 }
+  if(barChart) barChart.destroy();
+  barChart=new Chart(document.getElementById('barChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:ML,datasets:[
+      {label:'税引前',data:pre.map(v=>Math.round(v)),backgroundColor:'rgba(79,142,247,.7)',borderRadius:3},
+      {label:'手取り',data:hand.map(v=>Math.round(v)),backgroundColor:'rgba(52,201,138,.7)',borderRadius:3}
     ]},
-    options: { responsive:true, maintainAspectRatio:false,
+    options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${fmtY(c.raw)}`}}},
       scales:{
-        x:{ticks:{font:{size:10},color:'#7a8099'},grid:{color:'rgba(255,255,255,.04)'}},
-        y:{ticks:{callback:v=>'¥'+fmtN(v),font:{size:10},color:'#7a8099'},grid:{color:'rgba(255,255,255,.04)'}}
+        x:{ticks:{font:{size:10},color:'var(--muted)'},grid:{color:'rgba(255,255,255,.04)'}},
+        y:{ticks:{callback:v=>'¥'+fmtN(v),font:{size:10},color:'var(--muted)'},grid:{color:'rgba(255,255,255,.04)'}}
       }
     }
   });
 }
 
-function renderTable() {
-  const stocks = filtered();
-  const catBadge = { jp_stock:'badge-jp', us_stock:'badge-us', bond:'badge-bond', fund:'badge-fund' };
-  const catLabel = { jp_stock:'国内株', us_stock:'外国株', bond:'債券', fund:'投信/ETF' };
-  document.getElementById('stock-tbody').innerHTML = stocks.map(s => {
-    const ev=evalAmt(s), dv=annualDiv(s);
-    const pnl=ev-s.costJPY, pct=s.costJPY>0?(pnl/s.costJPY)*100:0;
+function renderTable(){
+  const stocks=filtered();
+  const catBadge={jp_stock:'badge-jp',us_stock:'badge-us',bond:'badge-bond',fund:'badge-fund'};
+  const catLabel={jp_stock:'国内株',us_stock:'外国株',bond:'債券',fund:'投信/ETF'};
+  document.getElementById('stock-tbody').innerHTML=stocks.map(s=>{
+    const ev=evalAmt(s),dv=annualDiv(s);
+    const pnl=ev-s.costJPY,pct=s.costJPY>0?(pnl/s.costJPY)*100:0;
     const yld=ev>0?(dv/ev)*100:0;
     const pc=pnl>=0?'pos':'neg';
-    const nisaBadge=s.nisa==='特定'?'badge-tax':'badge-nisa';
+    const nBadge=s.nisa==='特定'?'badge-tax':'badge-nisa';
     return `<tr>
       <td class="name-cell" title="${s.name}">${s.short}</td>
       <td><span class="badge ${catBadge[s.cat]}">${catLabel[s.cat]}</span></td>
-      <td><span class="badge ${nisaBadge}">${s.nisa}</span></td>
+      <td><span class="badge ${nBadge}">${s.nisa}</span></td>
       <td class="tr">${fmtN(s.shares)}</td>
       <td class="tr">${fmtY(s.costJPY)}</td>
       <td class="tr">${priceDisp(s)}</td>
@@ -526,12 +712,41 @@ function renderTable() {
   }).join('');
 }
 
-function render() { renderSummary(); renderPie(); renderBar(); renderTable(); }
+function render(){ renderSummary(); renderPie(); renderBar(); renderTable(); }
 
-// 起動時に自動で株価取得
-window.addEventListener('load', () => {
+// ============================================================
+// 全更新
+// ============================================================
+async function refreshAll(){
+  const btn=document.getElementById('refresh-btn');
+  btn.classList.add('loading');
+  setStatus('loading','株価・推移データ取得中...');
+
+  render(); // まず現在データで描画
+
+  // 現在株価更新
+  const {updated,failed}=await fetchCurrentPrices();
   render();
-  fetchAllPrices();
+
+  // 推移グラフ
+  setStatus('loading','過去株価を取得中...');
+  try{
+    await buildHistoryChart();
+  }catch(e){
+    document.getElementById('history-loading').textContent='推移データの取得に失敗しました。';
+    document.getElementById('history-loading').style.display='flex';
+  }
+
+  btn.classList.remove('loading');
+  const now=new Date().toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('last-updated').textContent=`最終更新: ${now}`;
+  document.getElementById('price-source').textContent=`Yahoo Finance (${updated}件)`;
+  setStatus(failed>0?'err':'ok', failed>0?`${updated}件更新・${failed}件失敗`:`${updated}件更新完了`);
+}
+
+window.addEventListener('load',()=>{
+  render();
+  refreshAll();
 });
 </script>
 </body>
